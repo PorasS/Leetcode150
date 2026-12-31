@@ -60,3 +60,83 @@ class Solution {
     return node;
   }
 }
+
+
+//solution 2 using map
+class Solution {
+    public ListNode reverseKGroup(ListNode head, int k) {
+
+        if(head == null){
+            return head;
+        }
+      
+        Map<Integer, List<ListNode>> map = new HashMap<>();
+
+        ListNode pt = head;
+        int count = 1;
+        while(pt != null){
+            List<ListNode> l = new ArrayList<>();
+            for(int i = 0; i < k; i++){
+                if(pt == null){
+                    break;
+                }
+                ListNode temp = pt;
+                pt = pt.next;
+                temp.next = null;
+                l.add(temp);
+            }
+
+            map.put(count++, l);
+        }
+
+        ListNode newHead = null;
+
+        ListNode prevNode = null;
+        for(Map.Entry<Integer, List<ListNode>> e : map.entrySet()){
+            List<ListNode> l = e.getValue();
+            
+            if(l.size() == k){
+                ListNode node = l.get(l.size() - 1);
+
+                if(newHead == null){
+                    newHead = node;
+                }
+
+                if(prevNode != null){
+                    prevNode.next = node;
+                }
+
+                for(int i = l.size() - 2; i >= 0; i--){
+                    ListNode temp = l.get(i);
+                    node.next = temp;
+                    node = temp;
+                }
+
+                prevNode = node;
+            }else{
+
+                ListNode node = l.get(0);
+
+                if(newHead == null){
+                    newHead = node;
+                }
+
+                if(prevNode != null){
+                    prevNode.next = node;
+                }
+
+                for(int i = 1; i < l.size(); i++){
+                    ListNode temp = l.get(i);
+                    node.next = temp;
+                    node = temp;
+                }
+
+                prevNode = node;
+
+            }
+        }
+
+        return newHead;
+    }
+
+}
